@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Zineroo is a browser print shop for seven printable zine, booklet, brochure, accordion, and folded-map formats with layered photos, rich text, editable shapes and icons, open-archive and Pinterest image intake, local autosave, end-to-end encrypted cloud projects, imposition preview, and PDF, PNG, ZIP, or editable project export."
+            content="Zineroo is a browser print shop for seven folded zine, booklet, brochure, accordion, and map formats. One canvas renderer drives the editor, the imposed sheet, and the printable file on desktop, iPad, and phone, with end-to-end encrypted cloud projects and a classroom edition with QR sign-in."
         />
         <title>Zineroo — Objects on Purpose</title>
         <link rel="stylesheet" href="../_resources/css/stylesheet-reset.css" />
@@ -28,10 +28,9 @@
                 />
             </div>
             <p class="subtitle">
-                A browser-based React print shop for making seven kinds of printable zines, booklets, brochures,
-                accordions, and folded maps, with local uploads, open-archive and Pinterest image intake, layered
-                photos, rich text, editable shapes and icons, portrait or landscape documents, undo/redo,
-                end-to-end encrypted cloud projects, exact imposition previews, and PDF, PNG, ZIP, or editable output
+                A browser print shop for folded zines, booklets, brochures, accordions, and maps. One canvas renderer
+                drives the editor, the imposed sheet, and the printable file on desktop, iPad, and phone, with
+                end-to-end encrypted cloud projects and a classroom edition schools license for their students
             </p>
 
             <p class="meta tags">
@@ -40,9 +39,10 @@
                 <span class="tag">Vite</span>
                 <span class="tag">Canvas</span>
                 <span class="tag">IndexedDB</span>
-                <span class="tag">jsPDF</span>
-                <span class="tag">Supabase</span>
                 <span class="tag">Web Crypto</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">Stripe</span>
+                <span class="tag">AWS KMS</span>
             </p>
 
             <div class="project-links">
@@ -54,24 +54,12 @@
             <h2>The Idea</h2>
 
             <p>
-                Zineroo is a focused publishing tool for turning a small image set into a printable folded object.
-                It keeps the core workflow in the browser: upload, paste, or find source images; choose one of seven
-                physical formats; auto-fill the editor; add photo, text, shape, and icon layers; reorder pages or
-                spreads where the format supports it; tune the composition; preview the finished object or imposed
-                sheet; and export the files. The editor remains local-first by default. Images are kept in the
-                browser, autosaved to IndexedDB, and exported by the user as files unless the user signs in for
-                optional Plus cloud projects.
-            </p>
-
-            <p>
-                The interface is built around the physical object. The app has fixed page maps, paper presets,
-                document-orientation controls, format-aware spreads, full-sheet imposition views, and one consolidated
-                export surface for the printable artifact. The workspace separates the loop into Grid, Editor, and
-                Preview modes, with an image portal, project manager, account flow, and public product site around the
-                editor. It is not a general design canvas. Its job is to make the zine-making loop fast enough that
-                layout decisions can stay visual and tactile. Cloud persistence follows that same principle: a project
-                keeps working in the browser while an encrypted, resumable sync job moves it to the user's private
-                workspace.
+                Zineroo turns a handful of images into a printable folded object. Pick one of seven physical formats,
+                fill the pages, add text, shapes, and icons, check the imposed sheet, and print. Editing is
+                local-first: work autosaves to IndexedDB in the browser, and cloud storage is opt-in. Free covers the
+                core loop. Plus adds encrypted cloud projects, premium formats and paper sizes, landscape pages, the
+                archive Library, design elements, and editor skins. Pro adds the print-shop PDF. Schools license
+                Classrooms, a separate workspace for students and staff.
             </p>
 
             <div class="principle-note">
@@ -82,118 +70,65 @@
 
             <h2>Features</h2>
 
-            <h3>Folded formats</h3>
+            <h3>Formats and sheets</h3>
             <ul class="feature-list">
-                <li>Eight-page Foldy Zine format with front cover, six interior pages, and back cover</li>
-                <li>Square Foldy Zine format using the same folded page map with square page geometry</li>
-                <li>Two-sided 16-page Foldy format with sixteen editable faces, seven reader spreads, and short-edge duplex imposition</li>
-                <li>Fourteen-page Accordion format with twelve interiors, covers, six reader spreads, and a one-sided 4-by-4 construction map</li>
-                <li>Saddle Stitch Booklet format with page counts from 4 to 100 pages in four-page increments</li>
-                <li>Trifold Brochure format with outside and inside sheet sides</li>
-                <li>Unigrid (NPS Map) format with two 6-by-2 sides, side switching, large-format paper presets, and title band support</li>
-                <li>Portrait and Plus landscape document orientations update editable-face geometry, reader-spread direction, hit testing, and imposition without changing the physical paper</li>
-                <li>Format switching updates page labels, editor grid, preview views, valid spreads, physical sheet orientation, and export sides</li>
-                <li>Info dialog browses finished frame dimensions by format or paper size and groups keyboard shortcuts by workspace</li>
-                <li>Drag-and-drop page assignment from the image tray</li>
-                <li>Auto-Distribute fills the editor from the sorted asset tray</li>
-                <li>Re-Order mode moves or swaps single pages, two-page spreads, and valid trifold spread groups</li>
-                <li>Undo and redo controls cover layout edits, placement changes, text edits, imports, and reordering</li>
+                <li><strong>Seven formats:</strong> 8-page Foldy Zine and its square variant, two-sided 16-page Foldy, 14-page Accordion, Saddle Stitch Booklet (4 to 100 pages), Trifold Brochure, and Unigrid folded map</li>
+                <li><strong>Page Preview</strong> flips through the finished zine page by page and spread by spread, the way a reader holds it</li>
+                <li><strong>Full Sheet</strong> shows the exact imposed sheet, cell map, artwork rotation, and side order before anything prints</li>
+                <li><strong>Portrait or landscape</strong> pages change face geometry and imposition without changing the physical paper</li>
+                <li><strong>Paper presets</strong> from US Letter and A5 up to Tabloid, A3, and 30" × 42" Unigrid sheets</li>
+                <li><strong>Re-Order</strong> moves or swaps single pages and spreads, keeping paired pages together</li>
+                <li><strong>Auto-Distribute</strong> fills every page from the image tray in one step</li>
             </ul>
 
-            <h3>Image placement</h3>
+            <h3>Editing</h3>
             <ul class="feature-list">
-                <li>Add Images portal accepts JPEG, PNG, and WebP files by picker, drag-and-drop, or clipboard paste</li>
-                <li>Fill and fit modes for fast page framing</li>
-                <li>Manual placement mode supports direct pan, stepped or continuous zoom, rotation, and image opacity</li>
-                <li>Layered photo placement supports a background image plus additional foreground photo layers</li>
-                <li>Rotation-aware freeform crop constraints and snap guides keep images inside the printable frame</li>
-                <li>Per-page margin and image stroke controls with apply-to-all actions</li>
-                <li>Image overlay colors can tint the whole page or only the placed photo</li>
-                <li>Freeform and aligned crop states are preserved when switching modes</li>
+                <li><strong>Layers:</strong> photos, text, shapes, and icons share one stacking order per page, reordered by drag</li>
+                <li><strong>Rich text</strong> with per-selection color, bold, italic, and underline, curved text, fixed or auto boxes, and justified wrapping with hyphenation</li>
+                <li><strong>Shapes and icons:</strong> nine shapes, including speech and thought bubbles, plus search across 300,000+ open-source Iconify icons</li>
+                <li><strong>Photo placement</strong> by fill, fit, or manual pan, zoom, and rotate, with rotation-aware crop limits and snap guides</li>
+                <li><strong>Copy and paste</strong> layers across pages; marquee and range selection move a mixed group as one undo step</li>
+                <li><strong>Layout grids</strong> guide alignment in the editor and never print</li>
+                <li><strong>Skins:</strong> PRINT SHOP plus Washi, Riso, and New Wave (two variations each) repaint the editor, never the zine</li>
+                <li><strong>Phone and iPad:</strong> a dedicated touch editor on phones and a landscape tablet layout, both running the desktop editing logic</li>
             </ul>
 
-            <h3>Source image Library</h3>
+            <h3>Images</h3>
             <ul class="feature-list">
-                <li>Plus Library searches Openverse, the Library of Congress, and Internet Archive inside the Add Images portal</li>
-                <li>License, collection-source, image, and document filters narrow results while themed searches surface zines, ephemera, maps, posters, botanical art, and protest graphics</li>
-                <li>Multi-page archive items open in a page browser with region clipping where the source supports it</li>
-                <li>Pinterest intake accepts public pins, pin.it share links, pinimg media, and public boards through the Library, paste, or drag-and-drop paths when enabled</li>
-                <li>Imports retain creator, collection, license, source URL, resolution, parent-page, and crop provenance in the project</li>
-                <li>Thumbnail-first background imports show immediate progress, then upgrade the asset to the original when the provider makes it available</li>
+                <li><strong>Add Images</strong> takes JPEG, PNG, and WebP by picker, drag-and-drop, camera, or paste</li>
+                <li><strong>Library</strong> searches Openverse, the Library of Congress, and the Internet Archive, including page-by-page archive documents with region clipping</li>
+                <li><strong>Provenance:</strong> creator, license, source, and crop travel with each imported image inside the project</li>
+                <li><strong>Preview blobs</strong> keep editing fast while every export renders from the original upload</li>
             </ul>
 
-            <h3>Text and color layers</h3>
+            <h3>Export</h3>
             <ul class="feature-list">
-                <li>Non-destructive text overlays stored with each page or spread</li>
-                <li>Full-frame editor with direct dragging over the image and separate design/text panes</li>
-                <li>Font, per-selection foreground color, opacity, highlight, size, tracking, line-height, padding, alignment, rotation, and curve controls</li>
-                <li>Fixed or auto width and height modes, draggable box handles, overflow warnings, and top, middle, or bottom vertical alignment</li>
-                <li>Left, center, right, and justified composition share source-index-aware wrapping, fallback line breaking, and English hyphenation</li>
-                <li>Shared palettes provide saved swatches, direct hex entry, screen eyedropper support, a native browser picker, opacity, and reset actions for text, images, shapes, icons, paper, and frames</li>
-                <li>Self-hosted display, blackletter, serif, mono, script, and typewriter font options</li>
-                <li>Per-range colors and text geometry stay consistent across the live editor, Grid, Page Preview, Full Sheet, print, PDF, and PNG output</li>
+                <li><strong>One Export dialog</strong> for Quick Print, PDF, PNG, ZIP bundles, and editable project files</li>
+                <li><strong>Print shop PDF</strong> (Pro) at 300 PPI with bleed, crop marks, and local CMYK conversion from the printer's ICC profile</li>
+                <li><strong>Watermark-free</strong> output on Plus and Pro; Free output carries a small per-face watermark</li>
+                <li><strong>Print guidance</strong> per format, such as short-edge duplex for the 16-page Foldy, with a folding guide</li>
             </ul>
 
-            <h3>Shapes and icons</h3>
+            <h3>Cloud, accounts, and profiles</h3>
             <ul class="feature-list">
-                <li>Plus design elements include rectangles, circles, triangles, regular polygons, lines, arrows, stars, and speech bubbles</li>
-                <li>Searchable Iconify access exposes more than 300,000 open-source icons without leaving the editor</li>
-                <li>Shapes support direct move, resize, rotation, opacity, fill, stroke, stroke weight, rounded corners, and polygon-side controls</li>
-                <li>Compatible icons support recoloring and stroke-weight adjustment; vector data is embedded when placed so saved projects and exports do not depend on the remote catalog</li>
-                <li>Shift-selection can combine text and shape elements into one move operation while preserving each layer's own edit controls</li>
+                <li><strong>Autosave</strong> to IndexedDB with visible save status, restored on reload</li>
+                <li><strong>Encrypted cloud projects</strong> (Plus): content is encrypted in the browser before upload, so Zineroo and its storage providers cannot read it</li>
+                <li><strong>Recovery key</strong> and optional trusted-device unlock open projects on a new device with no server-held content key</li>
+                <li><strong>Resumable sync</strong> with progress, capped retry, offline resume, and explicit conflict handling</li>
+                <li><strong>Projects</strong> library with search, favorites, manual versions, restore, and a 30-day Trash</li>
+                <li><strong>Profiles:</strong> display name, city, tags, and a sticker avatar; each shareable field stays private until its owner makes it public</li>
+                <li><strong>Plans</strong> through Stripe Checkout and the billing portal; access codes, gifts, and printed promo cards unlock them too</li>
             </ul>
 
-            <h3>Layer stacking</h3>
+            <h3>Classrooms</h3>
             <ul class="feature-list">
-                <li>Layers panel lists every photo, text, shape, and icon on the active page or spread in a single stacking order</li>
-                <li>Drag-and-drop reordering moves any layer above or below another, freely interleaving all element kinds</li>
-                <li>A canonical bottom-to-top layer order per page slot drives canvas rendering, hit-testing, and PDF/PNG export from the same stack</li>
-                <li>Pages can contain text and design elements without requiring a background photo</li>
-            </ul>
-
-            <h3>Preview and export</h3>
-            <ul class="feature-list">
-                <li>Grid view for the active format's complete editable page set</li>
-                <li>Booklet and brochure preview modes with format-specific navigation</li>
-                <li>Full-sheet imposition preview uses the exact physical size, cell map, artwork rotation, side order, and document orientation required by each format</li>
-                <li>One Export dialog handles Quick Print, standard PDF, PNG, print-shop PDF, editable project files, and project bundles from the Print button, app menu, or Cmd/Ctrl+P</li>
-                <li>Standard 144 PPI PDF export via jsPDF for sharing and simple printing</li>
-                <li>Free printable output carries a per-face Zineroo watermark; Plus and Pro output is unwatermarked</li>
-                <li>Print shop PDF export at 300 PPI with optional bleed, crop marks, and local CMYK conversion through uploaded ICC or ICM profiles</li>
-                <li>Single-sheet PNG export and zipped multi-side PDF or PNG export for booklets, brochures, 16-page Foldies, and Unigrid output</li>
-                <li>Optional ZIP export bundles the rendered PDF or PNG files with a portable project JSON archive</li>
-                <li>Format-aware print guidance calls out details such as short-edge duplex printing for the 16-page Foldy</li>
-                <li>Each export row reports its own generating and error state, supports multiple downloads in one visit, and links to the folding guide</li>
-                <li>Lightweight preview images keep editing responsive while exports render from original uploads</li>
-            </ul>
-
-            <h3>Local and cloud persistence</h3>
-            <ul class="feature-list">
-                <li>Autosaves the working project to IndexedDB with visible save status</li>
-                <li>Restores the saved project on reload</li>
-                <li>Stores original image blobs locally and regenerates runtime preview URLs when restored</li>
-                <li>New Zine and project import preserve cloud projects in Projects while warning before a browser-only draft is replaced</li>
-                <li>Object URLs and image caches are cleaned up on reset, removal, and import</li>
-                <li>Project import reports progress and leaves an actionable recovery path when an asset cannot be restored</li>
-                <li>Optional Plus cloud projects encrypt project state, originals, previews, thumbnails, titles, and text in the browser before upload; Zineroo and its storage providers cannot read the project contents</li>
-                <li>A private cloud key, recovery key, and optional trusted-device unlock keep encrypted projects available across devices without a server-side content key</li>
-                <li>Cloud autosave persists a local sync queue with byte-level progress, resumable upload plans, bounded retry backoff, offline resume, and generation-conflict handling</li>
-                <li>The Projects library separates regular work from interrupted uploads, so failed or conflicted syncs can be retried, resolved in the editor, checked again, or removed without cluttering the library</li>
-                <li>Projects supports search, recent and favorite views, grid or list layouts, opening progress, renaming, duplicating, manual versions, version restore, and a 30-day Trash before permanent deletion</li>
-                <li>Desktop beta gate blocks phones and too-small windows while desktop-responsive scaling keeps the editor usable across larger viewports</li>
-            </ul>
-
-            <h3>Accounts, plans, and public workflows</h3>
-            <ul class="feature-list">
-                <li>Supabase Auth powers sign in, email-code verification, sign up, password reset, session revocation after a password change, subscriptions, entitlement grants, and admin role checks</li>
-                <li>Friendly Captcha or Turnstile protects authentication according to deployment configuration</li>
-                <li>Stripe checkout and billing portal routes support monthly and yearly Plus and Pro plans</li>
-                <li>Contextual upgrade dialogs preserve the current zine, explain the exact gated feature, carry checkout intent through account creation, and finalize entitlements after Stripe returns</li>
-                <li>Access codes, gifts, campaigns, and manual grants can unlock entitlements without changing account roles</li>
-                <li>Admin APIs manage users, manual Pro grants, revocation, access codes, and audit events server-side; hardened request paths keep implementation details out of client-facing errors</li>
-                <li>Public React routes cover Home, Pricing, Projects, Classrooms, Teams, Support, Terms, Privacy, and the editor, with route metadata and sitemap coverage</li>
-                <li>Zineroo for Teams adds a commercial-use license inquiry path, annual seat pricing, a one-event Workshop Kit, and reciprocal Classrooms navigation without inventing a self-service team workspace</li>
-                <li>Version checks detect a newer deployed build and show a full-screen reload modal without risking local project data</li>
+                <li><strong>Room QR</strong> on the classroom screen fills in the room key; students still sign in as themselves</li>
+                <li><strong>Scan my card:</strong> each student gets one printed sign-in card for all their classes, read by the device camera</li>
+                <li><strong>Roster import</strong> from CSV, with printable sign-in cards for the whole class</li>
+                <li><strong>Access Setup</strong> per room for assigned, shared, or mixed devices sets session length and whether a browser may be remembered</li>
+                <li><strong>Teacher reader</strong> flips through each student's zine spread by spread, with a full-sheet view</li>
+                <li><strong>Staff controls</strong> replace a lost card, reset a password, or remove a student, each ending that student's sessions at once</li>
+                <li><strong>School data</strong> is encrypted per school with keys held in AWS KMS; student work is never public</li>
             </ul>
 
             <hr class="thin" />
@@ -203,67 +138,39 @@
             <table class="stack-table">
                 <tr>
                     <td>Framework</td>
-                    <td>React 18, React Router, and Vite</td>
-                </tr>
-                <tr>
-                    <td>Language</td>
-                    <td>TypeScript</td>
+                    <td>React 18, React Router, Vite, and TypeScript</td>
                 </tr>
                 <tr>
                     <td>Rendering</td>
-                    <td>Shared DOM and HTML Canvas geometry for live editing, page previews, booklet spreads, imposition sheets, print, and export</td>
+                    <td>One Canvas renderer plus shared DOM geometry for the editor, previews, imposition sheets, print, and export</td>
                 </tr>
                 <tr>
                     <td>Persistence</td>
-                    <td>IndexedDB local autosave, resumable sync jobs, and workspace bindings with runtime URL rehydration; optional end-to-end encrypted Supabase cloud projects, versions, and 30-day trash for Plus users</td>
+                    <td>IndexedDB autosave and sync queue; Supabase Postgres and Storage for encrypted cloud objects</td>
+                </tr>
+                <tr>
+                    <td>Encryption</td>
+                    <td>Web Crypto key hierarchy in the browser for personal projects; AES-GCM envelopes with AWS KMS keys, reached through Vercel OIDC, for school data</td>
                 </tr>
                 <tr>
                     <td>Export</td>
-                    <td>jsPDF for standard PDF output, Canvas blob export for PNG sheets, local CMYK PDF generation with ICC output intents, JSON archive/import, and a small in-app ZIP writer for bundled exports</td>
-                </tr>
-                <tr>
-                    <td>Image pipeline</td>
-                    <td>Canvas-generated preview blobs for editing, original uploads for print export</td>
-                </tr>
-                <tr>
-                    <td>Image input</td>
-                    <td>JPEG, PNG, and WebP via file picker, drag-and-drop, clipboard paste, Openverse, Library of Congress, Internet Archive, or optional Pinterest intake</td>
-                </tr>
-                <tr>
-                    <td>Design elements</td>
-                    <td>Native SVG/canvas shape rendering plus server-proxied Iconify search; selected vectors are normalized and embedded in the project</td>
-                </tr>
-                <tr>
-                    <td>Text layout</td>
-                    <td>Self-hosted fonts, source-indexed color runs, TeX-style line breaking, and English hyphenation shared by DOM and Canvas renderers</td>
-                </tr>
-                <tr>
-                    <td>Layout sizing</td>
-                    <td>ResizeObserver-driven editor frame sizing for stable page previews</td>
-                </tr>
-                <tr>
-                    <td>Paper presets</td>
-                    <td>US Letter, US Legal, US Tabloid, A5, A4, A3, and Unigrid-specific 18" x 24", 21" x 35", 24" x 36", 30" x 42", and 420 x 594 mm presets</td>
-                </tr>
-                <tr>
-                    <td>Formats</td>
-                    <td>Foldy Zine, Foldy Zine (Square), 16-page Foldy, 14-page Accordion, Saddle Stitch Booklet, Trifold Brochure, and Unigrid (NPS Map)</td>
-                </tr>
-                <tr>
-                    <td>Typography</td>
-                    <td>Self-hosted Anton, Bebas Neue, Bungee, Alfa Slab One, UnifrakturMaguntia, Playfair Display, Alegreya, Lora, EB Garamond, Space Grotesk, Courier Prime, Special Elite, and Caveat web fonts</td>
+                    <td>jsPDF, Canvas PNG, local CMYK with ICC output intents, and a small in-app ZIP writer</td>
                 </tr>
                 <tr>
                     <td>Hosting</td>
-                    <td>Vercel-hosted Vite build with serverless API routes</td>
+                    <td>Vercel static build with serverless API routes</td>
                 </tr>
                 <tr>
                     <td>Auth and billing</td>
-                    <td>Supabase Auth, Postgres, and Storage; browser-side Web Crypto vault and recovery keys; Stripe Checkout, webhooks, access-code entitlements, and configurable captcha protection</td>
+                    <td>Supabase Auth, Stripe Checkout and webhooks, captcha, and server-side entitlements</td>
+                </tr>
+                <tr>
+                    <td>Testing</td>
+                    <td>About 400 Vitest files and an 83-story Playwright suite against a Docker-backed local Supabase stack</td>
                 </tr>
                 <tr>
                     <td>Observability</td>
-                    <td>Vercel Analytics and Speed Insights plus product events for exports, upgrade gates, checkout, Library use, and public conversion paths</td>
+                    <td>Sentry, Vercel Analytics, and Speed Insights</td>
                 </tr>
             </table>
 
@@ -275,392 +182,253 @@
 
             <div class="code-block">
                 <pre data-code-language="tree">
-api/             Vercel API routes for admin, billing, auth, Library providers, Pinterest, Iconify, cleanup, and access codes
-server/          protected billing, open-archive adapters, provider validation, design-element proxying, and shared security helpers
+api/             Vercel routes: accounts, billing, admin, classrooms
+server/          billing, classrooms, auth, archive adapters, security
 src/
-  main.tsx       React Router shell for public pages, editor, Projects, account returns, and admin routes
-  App.tsx        editor state, formats, image intake, clipboard and Library flows, history, and export orchestration
-  canvas/        shared preview, booklet, imposition, and export rendering
-  components/    image portal, Library, grids, frame editor, text, photos, shapes, icons, inspector, previews, and dialogs
-  context/       auth, private cloud vault, update state, and the active cloud-project workspace/sync bridge
-  dom/           drag targets and text-overlay geometry shared by DOM and canvas rendering
-  domain/        project model, seven format maps, text-color ranges, shape/icon geometry, Library provenance, and interactions
-  hooks/         viewport gating, checkout finalization, update checks, and confirmation helpers
-  pages/         Home, Pricing, Projects, Classrooms, Teams, Support, policy pages, and admin console
-  crypto/        browser-worker encryption format, key hierarchy, recovery keys, and authenticated cloud objects
-  services/      assets, clipboard, Library/Pinterest/Iconify clients, IndexedDB sync, cloud crypto, entitlements, JSON, ZIP, PDF, ICC, and analytics
-  styles/        app shell, public site, media portal, Library, grid, frame editor, inspector, preview, account, projects, and export UI</pre
+  main.tsx       router: public pages, editor, classrooms, admin
+  App.tsx        editor state, history, intake, export
+  canvas/        the one renderer for previews, sheets, print, export
+  components/    editor panes, mobile editor, Library, classroom UI
+  context/       auth, private cloud vault, cloud sync bridge
+  crypto/        key hierarchy, recovery keys, cloud objects
+  domain/        project model, format maps, text, shapes, skins
+  services/      IndexedDB, sync, entitlements, PDF, ICC, ZIP
+  styles/        app shell, editor, skins, site, classrooms</pre
                 >
             </div>
 
-            <h3>Core project model</h3>
+            <h3>A document that survives rollbacks</h3>
 
             <div class="code-block">
                 <pre data-code-language="typescript">
 type ZineProject = {
-  version?: number;
-  format?:
-    | 'zine'
-    | 'zine-square'
-    | 'foldy-16'
-    | 'accordion-14'
-    | 'saddle-stitch'
-    | 'trifold'
-    | 'unigrid';
-  pageCount?: number;
-  unigridTitleBand?: {
-    enabled: boolean;
-    text: string;
-  };
+  version?: number;           // PROJECT_VERSION when saved
+  format?: LayoutFormat;      // 'zine' | 'foldy-16' | 'trifold' | …
   title: string;
-  assets: ZineAsset[];
+  assets: ZineAsset[];        // original, preview, provenance
   pages: PageSlot[];
-  settings: DesignSettings &amp; {
-    orientation: 'portrait' | 'landscape';
-  };
-};
-
-type TextOverlay = {
-  id: string;
-  text: string;
-  fontFamily: string;
-  fontSize: number;
-  color: string;
-  colorRanges?: Array&lt;{ start: number; end: number; color: string }&gt;;
-  opacity: number;
-  backgroundColor?: string;
-  backgroundOpacity: number;
-  tracking: number;
-  lineHeight: number;
-  padding: number;
-  x: number;
-  y: number;
-  rotation: number;
-  widthMode?: 'auto' | 'fixed';
-  boxWidth?: number;
-  heightMode?: 'auto' | 'fixed';
-  boxHeight?: number;
-  verticalAlign?: 'top' | 'middle' | 'bottom';
-  curve: number;
-  align: 'left' | 'center' | 'right' | 'justify';
-};
-
-type ShapeOverlay = {
-  id: string;
-  kind: 'rectangle' | 'circle' | 'triangle' | 'polygon' | 'line' |
-    'arrow' | 'star' | 'speech-bubble' | 'icon';
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  rotation: number;
-  fillEnabled: boolean;
-  fillColor: string;
-  strokeColor: string;
-  strokeWidth: number;
-  cornerRadius?: number;
-  sideCount?: number;
-  icon?: IconifyIconData;
-  iconStrokeScale?: number;
-  opacity: number;
-};
-
-type PhotoLayer = {
-  id: string;
-  assetId?: string;
-  fit: 'cover' | 'contain' | 'spread';
-  crop: { x: number; y: number; zoom: number; rotation: number };
-  freeformCrop?: { x: number; y: number; zoom: number; rotation: number };
-  freeform: boolean;
-  margin: number;
-  imageBorder?: number;
-  imageStroke?: string;
-  opacity?: number;
-  overlayColor?: string;
-  overlayOpacity: number;
-  overlayPhotoOnly?: boolean;
-};
-
-type ZineAsset = {
-  id: string;
-  name: string;
-  type: string;
-  blob: Blob;
-  width: number;
-  height: number;
-  previewBlob?: Blob;
-  previewWidth?: number;
-  previewHeight?: number;
-  provenance?: AssetProvenance;
+  settings: DesignSettings;   // paper, orientation, margins, grid
 };
 
 type PageSlot = {
   id: number;
-  assetId?: string;
-  fit: 'cover' | 'contain' | 'spread';
-  crop: { x: number; y: number; zoom: number; rotation: number };
-  freeformCrop?: { x: number; y: number; zoom: number; rotation: number };
-  freeform: boolean;
-  margin: number;
-  imageBorder?: number;
-  imageStroke?: string;
-  opacity?: number;
-  overlayColor?: string;
-  overlayOpacity: number;
-  overlayPhotoOnly?: boolean;
   photoLayers?: PhotoLayer[];
-  textOverlays?: TextOverlay[];
-  shapeOverlays?: ShapeOverlay[];
+  textOverlays?: TextOverlay[];   // text + styleRanges (UTF-16)
+  shapeOverlays?: ShapeOverlay[]; // shapes, embedded Iconify icons
+  // Bottom-to-top stacking order of element ids across every kind.
+  // Reconciled by normalizeLayerOrder whenever it may be stale.
   layerOrder?: string[];
   spreadId?: string;
-  spreadSide?: 'left' | 'center' | 'right';
-  spreadPageIds?: number[];
-  spreadIndex?: number;
-  spreadLength?: number;
-  spreadColumns?: number;
-  spreadRows?: number;
-  spreadColumnIndex?: number;
-  spreadRowIndex?: number;
-};</pre
-                >
-            </div>
+  // …
+};
 
-            <p>
-                The project remains a compact, portable document: title, physical format, local asset library, page
-                slots, optional Unigrid title-band state, and design settings including the finished-face orientation.
-                Page slots own background and foreground photo placement, text and per-range color state, vector
-                design elements, one cross-kind stacking order, overlay color, and spread geometry. Assets can also
-                retain source and license provenance. Runtime object URLs are stripped before autosave, project
-                export, and cloud persistence, then rebuilt when the project is restored. Uploaded or downloaded
-                originals stay available for export while generated preview blobs keep the editor responsive.
-            </p>
+// Bump whenever a release changes what a saved project contains.
+// Older builds refuse to open or overwrite newer projects, so an
+// app rollback cannot silently normalize newer work away.
+export const PROJECT_VERSION = 11;
 
-            <h3>Layer model</h3>
-
-            <div class="code-block">
-                <pre data-code-language="typescript">
-type SlotLayer =
-  | { id: string; kind: 'photo'; placement: PhotoPlacement }
-  | { id: string; kind: 'text'; overlay: TextOverlay }
-  | { id: string; kind: 'shape'; overlay: ShapeOverlay };
-
-function allLayersForSlot(slot: PageSlot): SlotLayer[];
-function reorderLayer(slot: PageSlot, id: string, beforeId: string | null): PageSlot;</pre
-                >
-            </div>
-
-            <p>
-                Each page slot keeps a single bottom-to-top layerOrder list of element ids spanning both its photo
-                layers, text overlays, shapes, and icons. allLayersForSlot resolves that order into a typed stack that
-                canvas rendering, hit-testing, and the Layers panel all read from instead of walking element families
-                separately, so dragging a layer in the panel changes the same order the page actually renders in.
-                normalizeLayerOrder reconciles the stored order against each slot's current layer ids on every edit,
-                so older projects and pages missing a stored order still resolve to a sensible default stack.
-            </p>
-
-            <h3>Preview asset pipeline</h3>
-
-            <div class="code-block">
-                <pre data-code-language="typescript">
-const PREVIEW_MAX_LONG_EDGE = 2560;
-
-function imageForAsset(asset: RuntimeAsset, source: 'preview' | 'original' = 'preview') {
-  const url = source === 'preview' ? asset.previewUrl ?? asset.url : asset.url;
-  return loadImageFromUrl(url, `Could not load ${asset.name}`);
+export function assertSupportedProjectVersion(project: unknown) {
+  if (isProjectTooNew(project)) {
+    const { version } = project as { version: number };
+    throw new ProjectTooNewError(version);
+  }
 }</pre
                 >
             </div>
 
             <p>
-                The editor renders from preview-sized blobs when possible, but PDF and PNG export request the original
-                image source. That keeps drag, crop, and preview interactions light without lowering print output
-                quality.
+                A project is one portable document: assets, page slots, and settings. Runtime object URLs are stripped
+                before saving and rebuilt on load, so the same document moves between IndexedDB, an exported file, and
+                the encrypted cloud. Each slot keeps a single layer order across photos, text, shapes, and icons; the
+                renderer, hit-testing, the Layers panel, and export all read that one list. The version guard runs at
+                every entry point (local restore, the sync queue, and the cloud manifest), which makes rolling back a
+                release safe: an older build stops with a reload prompt instead of quietly dropping fields it doesn't
+                know.
             </p>
 
-            <h3>Library intake pipeline</h3>
+            <h3>The preview is the export</h3>
 
             <div class="code-block">
                 <pre data-code-language="typescript">
-interface LibrarySourceAdapter {
-  search(query: string, filters: LibrarySearchFilters, cursor?: string): Promise&lt;LibrarySearchResult&gt;;
-  getDocumentPages(externalId: string, cursor?: string): Promise&lt;LibraryDocumentPages&gt;;
-  resolveMedia(externalId: string, variant: LibraryMediaVariant, options?: ResolveOptions): Promise&lt;ResolvedLibraryMedia&gt;;
-}</pre
-                >
-            </div>
+// 8-page Foldy: the top row prints upside down so the sheet folds.
+export const IMPOSITION_PAGES = [7, 6, 5, 4, 8, 1, 2, 3];
+export const TRIFOLD_OUTSIDE_PAGES = [2, 6, 1];
+export const TRIFOLD_INSIDE_PAGES = [3, 4, 5];
 
-            <p>
-                Openverse, Library of Congress, and Internet Archive integrations share one server-side adapter
-                contract, while provider-specific validation, allowlists, redirect limits, bounded reads, caching,
-                authentication, and rate limits stay behind the API. The client receives normalized result cards and
-                materializes the chosen image or clipped document region into a normal Zineroo asset. Pinterest uses
-                the same normalized item and provenance model, but has a separately gated URL classifier and unfurl
-                path for pins, share links, media URLs, and boards. Remote results never become permanent runtime
-                dependencies: imported bytes and their source metadata are saved with the project.
-            </p>
-
-            <h3>Text and vector rendering parity</h3>
-
-            <p>
-                Text layout preserves source-string offsets while wrapping, justifying, hyphenating, and breaking
-                long tokens, so a foreground-color range applied to a selection reaches the same characters in the
-                textarea mirror, curved DOM glyphs, flat canvas runs, and print output. Shapes and Iconify vectors use
-                normalized page coordinates and document-space stroke widths. Every view resolves them through the
-                same layer order and geometry helpers; selected icon data is embedded in the project so an archive
-                outage cannot change an existing composition.
-            </p>
-
-            <h3>Format-aware sheets</h3>
-
-            <div class="code-block">
-                <pre data-code-language="typescript">
-const IMPOSITION_PAGES = [7, 6, 5, 4, 8, 1, 2, 3];
-const TRIFOLD_OUTSIDE_PAGES = [2, 6, 1];
-const TRIFOLD_INSIDE_PAGES = [3, 4, 5];
-const ACCORDION_PRINTED_SIDE = { columns: 4, rows: 4, cells: /* explicit 14-face map */ };
-const FOLDY_16_SHEET_SIDES = [
-  { id: 'foldy-16-side-a', columns: 4, rows: 2, cells: /* explicit map */ },
-  { id: 'foldy-16-side-b', columns: 4, rows: 2, cells: /* explicit map */ },
-];
-const UNIGRID_COLUMNS = 6;
-const UNIGRID_ROWS = 2;
-const UNIGRID_SIDE_PAGE_COUNT = 12;</pre
-                >
-            </div>
-
-            <p>
-                The full-sheet preview and PDF export use the same format definitions, so the visual preview matches
-                the file that is saved. Foldable zines render one imposed sheet with the top row rotated for folding.
-                The Accordion leaves its two construction cells blank; the 16-page Foldy defines two explicit duplex
-                maps. Trifolds render separate outside and inside sides for double-sided printing. Saddle Stitch
-                booklets render the required imposed sheet sequence so longer booklets can be exported as printable
-                PDF sheets. Unigrid projects render two large-format sides with explicit 6-by-2 cell geometry and
-                format-specific paper choices. A saved document orientation changes logical face geometry and adds the
-                required imposition rotation while the physical sheet dimensions remain stable.
-            </p>
-
-            <h3>Reorder model</h3>
-
-            <div class="code-block">
-                <pre data-code-language="typescript">
-type ReorderDropPosition = 'before' | 'after' | 'on';
-type ReorderUnit = {
-  kind: 'single' | 'spread';
-  length: number;
-  startIndex: number;
-};</pre
-                >
-            </div>
-
-            <p>
-                Reordering treats a spread as one unit, whether it spans two pages or a full three-panel trifold side.
-                Boundary drops move content before or after another slot, while direct drops swap compatible blocks.
-                Spread metadata is normalized after each move so paired and grouped pages stay together. Unigrid uses
-                side-aware spread controls instead of free reordering, because its cells are tied to a fixed folded-map
-                grid. The two new fixed formats reuse the same machinery for six Accordion reader pairs and seven
-                16-page Foldy pairs instead of adding view-specific reorder rules.
-            </p>
-
-            <h3>History model</h3>
-
-            <p>
-                The editor keeps an undo/redo stack around complete project snapshots, with grouping for continuous
-                text and control edits so sliders and typing do not flood history. The frame editor keeps temporary
-                draft state while open, then commits the finished overlay state back into project history when it
-                closes. Document-orientation changes are one reversible history step, and mixed text-and-shape moves
-                commit as one operation rather than a sequence of unrelated element updates.
-            </p>
-
-            <h3>Export flow</h3>
-
-            <div class="code-block">
-                <pre data-code-language="typescript">
 async function renderPdfBlob(
   options = STANDARD_PDF_EXPORT_OPTIONS,
   sides = sheetSidesForProject(project),
 ) {
+  const { default: JsPDF } = await import('jspdf');
   const paper = sheetSizeForProject(project);
-  const pageSize = pdfPageSizeForExport(paper, options);
-  const orientation = pageSize.width > pageSize.height ? 'landscape' : 'portrait';
-  const pdf = new JsPDF({
-    orientation,
-    unit: 'pt',
-    format: [pageSize.width, pageSize.height],
-  });
+  const { width, height } = pdfPageSizeForExport(paper, options);
+  const orientation = width > height ? 'landscape' : 'portrait';
+  const format = [width, height];
+  const pdf = new JsPDF({ orientation, unit: 'pt', format });
 
   for (const [index, side] of sides.entries()) {
-    if (index > 0) pdf.addPage([pageSize.width, pageSize.height], orientation);
-    const sheet = await renderImpositionCanvas(project, pdfTrimCanvasWidthForExport(paper.width, options), {
-      showGuides: false,
+    if (index > 0) pdf.addPage(format, orientation);
+    // Full Sheet preview calls this same renderer with preview images.
+    const px = pdfTrimCanvasWidthForExport(paper.width, options);
+    const sheet = await renderImpositionCanvas(project, px, {
       imageSource: 'original',
       sideId: side.id,
       watermark: exportWatermark,
     });
-    const preparedSheet = preparePrintCanvas(sheet, options);
-    pdf.addImage(preparedSheet.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pageSize.width, pageSize.height);
+    const prepared = preparePrintCanvas(sheet, options); // bleed, CMYK
+    const jpeg = prepared.toDataURL('image/jpeg', 0.95);
+    pdf.addImage(jpeg, 'JPEG', 0, 0, width, height);
   }
-
   return pdf.output('blob');
 }</pre
                 >
             </div>
 
             <p>
-                Export is canvas-first. The app renders the printable side or sides, then routes that same rendering to
-                PDF, PNG, browser print, or ZIP. The physical sheet helper preserves portrait Accordion output and
-                landscape output for the other formats, while a capability-based side list prevents two-sided formats
-                from silently losing a side. Standard PDFs prioritize quick sharing and home printing; Free output is
-                watermarked. Print shop PDFs render at 300 PPI, can add bleed and crop marks, and can flatten through a
-                local CMYK conversion path when the user supplies a printer profile. Project export is separate but
-                can be bundled with the rendered artifact: it serializes the project state and embeds original image
-                blobs as data URLs so the work can move between browsers without runtime preview blobs or object URLs.
-                Plus cloud save uses a separately encrypted manifest and authenticated objects for originals,
-                previews, and thumbnails; the browser hydrates them back into blobs only after the private vault is
-                unlocked.
+                Every view, from the editor and Grid to Page Preview and Full Sheet, and every output, from print and
+                PDF to PNG, goes through the same format definitions and the same canvas renderer. Text layout keeps
+                source-string offsets while wrapping and hyphenating, so a color applied to a selection lands on the
+                same characters in the live textarea, the canvas, and the PDF. A written rendering contract backs this
+                up: switching views must never change an image's geometry, crop, or aspect ratio, and canvas
+                resolution never feeds back into layout. Two-sided formats come from a per-format side list, so a
+                format cannot silently lose a side at export.
             </p>
 
-            <h3>Private cloud sync model</h3>
+            <h3>End-to-end encrypted cloud projects</h3>
 
             <div class="code-block">
                 <pre data-code-language="typescript">
+// All in the browser. The server stores wrapped keys and ciphertext.
+const KW = { name: 'AES-KW', length: 256 };
+const USES: KeyUsage[] = ['wrapKey', 'unwrapKey'];
+
+export async function createVaultMasterKey(recoverySecret) {
+  const vaultKey = await crypto.subtle.generateKey(KW, true, USES);
+  // HKDF-derived from the user's recovery key
+  const recoveryKey = await recoveryWrappingKey(recoverySecret);
+  const wrappedVaultKey = await crypto.subtle.wrapKey(
+    'raw', vaultKey, recoveryKey, 'AES-KW');
+  return { vaultKey, wrappedVaultKey };
+}
+
+export async function createTrustedDeviceEnvelope(vaultKey) {
+  // Non-extractable: unwraps the vault, but can't leave the device.
+  const deviceKey = await crypto.subtle.generateKey(KW, false, USES);
+  const wrappedVaultKey = await crypto.subtle.wrapKey(
+    'raw', vaultKey, deviceKey, 'AES-KW');
+  return { deviceKey, wrappedVaultKey };
+}
+
 type CloudSyncJob = {
   projectId: string;
-  expectedGeneration: number;
+  project: ZineProject;
+  expectedGeneration: number; // mismatch = conflict, not overwrite
   revision: number;
   state: 'pending' | 'syncing' | 'error' | 'conflict';
   retryCount: number;
   retryAt: number;
-  project: ZineProject;
-};
-
-type CloudSyncStatus =
-  | 'Saved in browser'
-  | 'Syncing to cloud…'
-  | 'Saved in cloud'
-  | 'Offline — will resume'
-  | 'Cloud sync needs attention';</pre
+  // …
+};</pre
                 >
             </div>
 
             <p>
-                The cloud workspace is deliberately queue-based instead of treating a save as a one-shot request.
-                After a short idle delay, a meaningful edit is serialized into IndexedDB with its expected cloud
-                generation and an upload plan. The app reports preparation, upload, and commit progress; retries
-                transient failures with a capped exponential delay; wakes again when the browser comes back online;
-                and restores the active cloud-workspace binding after a reload. A generation mismatch becomes an
-                explicit conflict rather than an overwrite, with an editor path to open the newer version or retain
-                the local work as a separate copy.
+                Each project gets its own key, wrapped by a vault key, which is in turn wrapped by the recovery key and,
+                optionally, by a per-device key. The manifest, originals, previews, thumbnails, and titles are
+                encrypted before upload. Saving goes through a queue rather than a one-shot request: a meaningful edit
+                is written to IndexedDB with the cloud generation it expects, then uploaded with byte-level progress,
+                capped exponential retry, and resume when the browser comes back online. If another device saved
+                first, the generation check turns that into a visible conflict, and the user can open the newer
+                version or keep their local work as a copy.
             </p>
 
-            <h3>Development and release paths</h3>
+            <h3>Printed sign-in cards with nothing stored</h3>
+
+            <div class="code-block">
+                <pre data-code-language="typescript">
+// Card QR text: ZR1:&lt;student id&gt;:&lt;card code&gt;. Plain text, never a
+// URL, so nothing lands in a shared iPad's browser history.
+function codeBytes(key: Buffer, s: CardSubject) {
+  const message = ['student-card', s.organizationId, s.studentId,
+    s.cardVersion].join('\u0000');
+  return createHmac('sha256', key).update(message, 'utf8')
+    .digest().subarray(0, CARD_CODE_BYTES); // 128 bits
+}
+
+export function checkStudentCardCode(candidate: unknown,
+    subject: CardSubject): StudentCardCheck {
+  // HKDF of the student pepper under its own label
+  const key = cardKey(studentCredentialPepper());
+  const expected = codeBytes(key, subject);
+  // ...canonical base64url check...
+  if (timingSafeEqual(given, expected) &amp;&amp; wellFormed) return 'matched';
+  // Older versions are checked only so the log can say "replaced".
+  const oldest = Math.max(1, subject.cardVersion - 50);
+  for (let v = subject.cardVersion - 1; v &gt;= oldest; v -= 1) {
+    const old = codeBytes(key, { ...subject, cardVersion: v });
+    if (timingSafeEqual(given, old)) return 'replaced';
+  }
+  return 'mismatch';
+}</pre
+                >
+            </div>
 
             <p>
-                Local feature work runs in one Docker-backed Test Studio that owns its loopback Supabase stack,
-                migrations, seed data, production-secret isolation, and switchable Free, Plus, Pro, gift, and campaign
-                personas. Release classification is separate: presentation-only registered copy or CSS can use a
-                validated live-presentation lane, while React structure, behavior, auth, APIs, editor rendering, and
-                security changes use the normal application build, tests, and deployment path. That separation keeps
-                fast public copy updates possible without pretending product-code changes are low risk.
+                Classrooms run on shared iPads and Chromebooks, so sign-in has to work for young students without
+                creating a new secret to store. A card's code is derived, not saved: an HMAC over the school, the
+                student, and a card version. Staff can reprint a card at any time, and "Replace card" raises the
+                version, which cancels the old card and signs the student out everywhere. The scanner decodes only a
+                centered square of the camera frame and needs the same code held steady for one second, so a
+                neighbor's card isn't read by accident. Frames never leave the device, and the camera is allowed only
+                on the student sign-in routes through a Permissions-Policy header. Rejected cards are logged as
+                security events.
+            </p>
+
+            <h3>Skins change paint, never layout</h3>
+
+            <div class="code-block">
+                <pre data-code-language="css">
+/* Editor CSS reads role tokens; a skin overrides only those. */
+html[data-skin="riso-a"] {
+  --fg: #24533f;
+  --fill: #24533f;
+  --on-fill: #fffaf5;
+  --surface: #fffaf5;
+  --edge: #24533f;
+  --cast: transparent;
+}
+
+/* Each skin font is tuned to the line metrics of the default font it
+   replaces, so every row keeps its height and no control moves. */
+@font-face {
+  font-family: "Skin Riso A Body";
+  src: url("/fonts/skins/figtree-latin-variable.woff2");
+  size-adjust: 104%;
+  ascent-override: 75.096%;
+  descent-override: 32.885%;
+  line-gap-override: 0%;
+}</pre
+                >
+            </div>
+
+            <p>
+                Skins may change color, type, case, corners, shadows, and texture, but never size, spacing, or order,
+                and never the zine itself: the canvas paints only the user's pages. A geometry test confirms every
+                control stays where the default PRINT SHOP skin puts it. The choice is saved to the account through a
+                single-column database function, so it follows the user to other devices, and it is applied before
+                React renders so the editor never flashes the wrong skin. If a subscription lapses, the editor falls
+                back to PRINT SHOP and keeps the saved choice for when it returns.
+            </p>
+
+            <h3>Development and release</h3>
+
+            <p>
+                Feature work runs in a Docker-backed Test Studio that owns its own local Supabase stack, migrations,
+                and switchable Free, Plus, Pro, gift, campaign, and classroom personas, with no path to production
+                data. Releases are staged and promoted: a hosted browser suite runs against the exact commit, the build
+                deploys to production unpromoted, and a typed confirmation promotes it, with a one-command rollback.
+                Public-page copy and CSS can ship through a separate, validated presentation lane that never rebuilds
+                the app, so wording fixes don't carry product-code risk.
             </p>
 
             <hr class="thin" />
@@ -668,22 +436,19 @@ type CloudSyncStatus =
             <h2>Design Notes</h2>
 
             <p>
-                The UI uses a print-shop vocabulary: heavy rules, square controls, hard shadows, paper tones, and a
-                narrow red accent. The panels map to the workflow: image tray on the left, working sheet or frame
-                editor in the center, design controls on the right, and a compact top bar for Grid, Editor, Preview,
-                account, project, and export actions. A focused Add Images portal keeps uploads, paste, open archives,
-                and Pinterest intake in one place; the full-frame Add control keeps text, shapes, and icons next to the
-                composition. The app favors visible mechanics over hidden menus because the user is making a physical
-                object and needs to see the consequences of each change immediately.
+                The interface uses a print-shop vocabulary: heavy rules, square controls, hard shadows, paper tones,
+                and a narrow red accent. Panels follow the workflow: image tray on the left, the working sheet in the
+                center, design controls on the right. The app favors visible mechanics over hidden menus, because the
+                user is making a physical object and needs to see the consequence of each change immediately.
             </p>
 
             <p>
-                The most important view is the full sheet. Individual pages matter, but the final object is the folded
-                imposition. Keeping that view one click away makes mistakes visible before the user prints, especially
-                for the two-sided 16-page Foldy, the Accordion's blank construction cells, and top-bound landscape
-                variants. A beta desktop gate and responsive editor scaling are also part of that design decision:
-                until the mobile editor is ready, the app explicitly blocks phones and windows below the editor's
-                minimum scale instead of offering a cramped, unreliable canvas.
+                Page Preview shows the zine the way a reader will hold it, page by page and spread by spread in
+                reading order. That is the view that tells you whether the zine works. The Full Sheet sits one click
+                away as a print check, so imposition problems show up before anything prints. On a phone the editor
+                becomes five destinations with focused, horizontally scrolling sheets rather than a shrunken desktop.
+                Tablets keep the touch layout only when both side panes fit beside the page, and smaller
+                windows get a clear prompt to resize instead of a cramped canvas.
             </p>
         </main>
 

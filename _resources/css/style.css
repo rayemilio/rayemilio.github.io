@@ -1035,6 +1035,11 @@ body.doc-page .instrument-card li {
     margin-bottom: var(--s-1);
 }
 
+.feature-list strong {
+    font-weight: 700;
+    color: var(--ink);
+}
+
 .feature-list li::before {
     content: "—";
     position: absolute;
