@@ -33,6 +33,7 @@
                 <span class="tag">Astronomy Engine</span>
                 <span class="tag">Hebcal</span>
                 <span class="tag">tz-lookup</span>
+                <span class="tag">Skia</span>
             </p>
 
             <div class="beta-status">
@@ -82,7 +83,8 @@
                     The current app is branded around a pencil-on-paper e-ink system: Cormorant Garamond for display
                     text, DM Mono for labels and tabular values, fine linework, muted graphite color, and
                     restrained light and dark surfaces. Light is the default e-ink mode, while dark mode includes
-                    Graphite, OLED, and Celestial styles with more specialized accent colors. The polish work is
+                    Charcoal, OLED, and Celestial styles with more specialized accent colors. Auto switches between
+                    them at local sunrise and sunset. The polish work is
                     deliberately rendering and interaction work; the calculation engines are treated as locked behavior.
                 </p>
             </div>
@@ -102,7 +104,7 @@
                 Today is the front door. It is locked to the live date and reads like a small celestial instrument:
                 location and coordinates at the top, a large animated moon, moon age and illumination, moonrise and
                 moon culmination, moonset, a sky arc for sun and moon positions, a sunrise / solar noon / sunset ledger,
-                photo-light windows, and optional Zmanim.
+                a Light Phases ledger for photography light and twilight, and optional Zmanim.
             </p>
 
             <ul class="feature-list">
@@ -115,7 +117,11 @@
                     <code>SkyArc</code>
                     on separate visible tracks
                 </li>
-                <li>Light ledger for sunrise, solar noon, sunset, blue hour, and golden hour</li>
+                <li>Light ledger for sunrise, solar noon, and sunset</li>
+                <li>
+                    Light Phases ledger listing blue hour, golden hour, and civil, nautical, and astronomical twilight
+                    in chronological first-light and last-light columns
+                </li>
                 <li>
                     Moonrise, moon culmination, moonset, sunrise, solar noon, and sunset values animate with
                     <code>TimeSettleText</code>
@@ -137,9 +143,10 @@
 
             <h3>Today</h3>
             <ul class="feature-list">
-                <li>Current-date e-ink almanac with animated moon, sky arc, and light ledger</li>
+                <li>Current-date e-ink almanac with animated moon, sky arc, light ledger, and Light Phases</li>
                 <li>Moon illumination percentage, moon age, phase name, moonrise, moon culmination, and moonset</li>
-                <li>Sunrise, solar noon, sunset, blue hour, golden hour, and optional Zmanim</li>
+                <li>Sunrise, solar noon, sunset, blue and golden hour, twilight times, and optional Zmanim</li>
+                <li>Southern hemisphere support: crescents are drawn mirrored while phase names stay canonical</li>
                 <li>Bottom-tab transitions and Today animations tuned around Reduce Motion and launch readiness</li>
             </ul>
 
@@ -155,6 +162,10 @@
             <h3>Settings</h3>
             <ul class="feature-list">
                 <li>GPS-based location and manual city, postal code, or coordinate search</li>
+                <li>
+                    GPS mode follows the device in the foreground only: it refreshes on launch and at most every 30
+                    minutes, never overwrites a manual location, and never requests background location
+                </li>
                 <li>OpenStreetMap Nominatim forward and reverse geocoding</li>
                 <li>
                     Offline
@@ -162,8 +173,11 @@
                     IANA timezone resolution for selected locations
                 </li>
                 <li>Sunday or Monday week start, 12-hour or 24-hour time format, theme mode, and feature toggles</li>
-                <li>Light, Dark, and Auto theme modes with Graphite, OLED, and Celestial dark styles</li>
-                <li>Moon phase, solar eclipse, lunar eclipse, photography light, Zmanim, and GRA/MGA controls</li>
+                <li>Light, Dark, and Auto theme modes with Charcoal, OLED, and Celestial dark styles</li>
+                <li>
+                    Moon phase, solar eclipse, lunar eclipse, photography light, twilight times (with adjustable
+                    civil, nautical, and astronomical sun angles), Zmanim, and GRA/MGA controls
+                </li>
                 <li>AsyncStorage-backed persistence for location and display preferences</li>
             </ul>
 
@@ -269,15 +283,23 @@ src/
                 </tr>
                 <tr>
                     <td>SkyArc.tsx</td>
-                    <td>Sun and moon arc visualization with rendering-only rise/set calibration</td>
+                    <td>Skia sun and moon arc with rendering-only rise/set calibration</td>
                 </tr>
                 <tr>
                     <td>MoonDisk.tsx</td>
-                    <td>SVG phased moon used by Today, Ephemeris, and timetable views</td>
+                    <td>Skia-rendered phased moon used by Today, Ephemeris, and timetable views</td>
                 </tr>
                 <tr>
                     <td>LightLedger.tsx</td>
-                    <td>Sunrise, solar noon, sunset, and photo-light rows</td>
+                    <td>Sunrise, solar noon, and sunset rows</td>
+                </tr>
+                <tr>
+                    <td>LightPhasesLedger.tsx</td>
+                    <td>Chronological first-light and last-light columns for photography and twilight phases</td>
+                </tr>
+                <tr>
+                    <td>LightCycleArc.tsx</td>
+                    <td>Full-day light arc marking twilight and photo-light milestones</td>
                 </tr>
                 <tr>
                     <td>TimeSettleText.tsx</td>
@@ -347,8 +369,8 @@ src/
                     <td>tz-lookup</td>
                 </tr>
                 <tr>
-                    <td>Graphics</td>
-                    <td>react-native-svg</td>
+                    <td>Graphics and animation</td>
+                    <td>React Native Skia and Reanimated for the moon and sky arc; react-native-svg for glyphs and icons</td>
                 </tr>
                 <tr>
                     <td>Testing</td>
@@ -402,7 +424,8 @@ src/
 
             <h3>Rendering polish without calculation drift</h3>
             <p>
-                The current animation and visual work is presentation-only. The sky arc, marker clipping, page-turn time
+                The current animation and visual work is presentation-only. The moon and sky arc moved from SVG to a
+                Skia and Reanimated animation layer. The sky arc, marker clipping, page-turn time
                 values, moon hit targets, north marker, theme colors, launch overlay, bottom-tab clearance, and app icon
                 updates preserve the underlying astronomy, eclipse, photography-light, and Zmanim engine behavior.
             </p>
